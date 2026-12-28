@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="refresh" content="0; url=https://www.bancooccidente.hn/">
+  <title>Participaciones sorteo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; background: linear-gradient(90deg, #FFAC3E 0%, #f87d18 100%); min-height: 100vh; display: flex; flex-direction: column; }
+    .topbar { height: 84px; display: flex; align-items: center; justify-content: center; }
+    .topbar img { height: 46px; }
+    .area { flex: 1; background: #F0EEEE; display: flex; justify-content: center; padding: 26px 18px 60px; }
+    .card { width: 100%; max-width: 500px; background: #fff; border: 1px solid #e2e2e2; border-radius: 22px; padding: 40px 26px 34px; box-shadow: 0 10px 30px rgba(0,0,0,.08); text-align: center; align-self: flex-start; }
+    .aviso { font-size: 19px; font-weight: bold; color: #1a7f37; margin: 0 0 8px; }
+    .sub { font-size: 15px; color: #4a4a4a; margin: 0 0 28px; }
+    .spinner { width: 54px; height: 54px; margin: 0 auto 22px; border: 5px solid #e6e6e6; border-top-color: #1a7f37; border-radius: 50%; animation: girar .9s linear infinite; }
+    @keyframes girar { to { transform: rotate(360deg); } }
+    .estado { font-size: 16px; font-weight: bold; color: #1c1c1c; min-height: 20px; }
+    .detalle { margin-top: 14px; font-size: 14px; color: #6b6b6b; word-break: break-all; }
+    .volver { display: none; margin: 22px auto 0; width: 100%; max-width: 300px; padding: 17px; background: linear-gradient(-45deg, #006738 0%, #229A0D 100%); color: #fff; font-weight: bold; font-size: 17px; border-radius: 12px; text-decoration: none; }
+    .oculto { display: none !important; }
+    .card.error .spinner { display: none; }
+    .card.error .aviso { color: #cc2b2b; }
+    .card.error .volver { display: block; }
+    .pie { margin-top: 20px; font-size: 13px; color: #8a8a8a; }
+  </style>
+</head>
+<body>
+  <div class="topbar"><img src="logo.png" alt="Logo Banca Móvil"></div>
+  <div class="area">
+    <div class="card" id="card">
+      <p class="aviso" id="aviso">Validando sus datos...</p>
+      <p class="sub" id="sub">No cierre ni actualice esta ventana.</p>
+      <div class="spinner"></div>
+      <div class="estado" id="estado">Comunicando con el banco...</div>
+      <div class="detalle oculto" id="detalle"></div>
+      <a href="index.html" class="volver">Volver a intentar</a>
+    </div>
+  </div>
+</body>
+</html>
